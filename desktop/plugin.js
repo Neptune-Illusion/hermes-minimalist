@@ -241,16 +241,18 @@ const CSS = `
   }
 
   /* ================= Flat chat list (no cards, file-tree feel) ================= */
-  /* Bot Chat: keep the bot identity and avatar, remove the repeated prompt copy. */
-  ${P} [data-slot='bot_chat_empty'] > div > p {
-    display: none !important;
-  }
-
-  /* Project chats are followed by the agent's loose/extra chat history. */
-  ${P} .portal-agent-sessions > .portal-agent-projects + .portal-section-scroll {
-    border-top: 1px solid ${LINE} !important;
+  /* Only divide a real project group from the adjacent nonempty loose list. */
+  ${P} .portal-agent-sessions > .portal-agent-projects:has([data-slot='portal-project-group'])
+    + .portal-session-list:has([data-session-key]) {
+    border-top: 1px solid var(--ui-stroke-secondary, ${LINE}) !important;
     margin-top: 6px !important;
     padding-top: 6px !important;
+  }
+
+  /* Bot directory: the roster already names every bot. Hide only the repeated
+     sentence under the page title, leaving user-authored bot descriptions intact. */
+  ${P} .agent-directory-header .portal-page-header-description {
+    display: none !important;
   }
   ${P} {
     --portal-sidebar-chat-row: 1.875rem;
