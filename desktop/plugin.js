@@ -30,6 +30,7 @@ const BTN = '26px' // band button size
 const BTN_TOP = 'calc(30px / var(--ol-z, 1) - 13px)' // band buttons share the lights' centre line
 const TAB_H = '30px' // conversation tab height (sits on the band line)
 const LIGHTS_END = 'calc(80px / var(--ol-z, 1))' // first band icon starts here (lights end at ~72 screen px)
+const STATUSBAR_H = '20px' // Hermes global footer height; reserve it below the composer
 const LINE = 'var(--ui-stroke-tertiary, rgba(201, 209, 217, 0.1))'
 
 const P = ":root[data-shell='portal']"
@@ -641,6 +642,30 @@ const CSS = `
   }
 
   /* ================= Composer: compact card ================= */
+  /* Hermes' global statusbar is a separate fixed footer. Keep it above the
+     composer instead of letting both bottom-anchored layers occupy the same pixels. */
+  ${P} [data-slot='statusbar'] {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 40 !important;
+    height: ${STATUSBAR_H} !important;
+    min-height: ${STATUSBAR_H} !important;
+    box-sizing: border-box !important;
+  }
+  ${P} [data-slot='composer-dock'] {
+    bottom: ${STATUSBAR_H} !important;
+  }
+  ${P} [data-slot='composer-dock'][data-popped-out='true'] {
+    bottom: auto !important;
+  }
+  /* The app's original overlay positioning is the source of the collision; the
+     dock gets its own bottom clearance and the footer remains a sibling layer. */
+  ${P} [data-slot='composer-dock'] > [data-slot='composer-root'] {
+    margin-bottom: 6px !important;
+  }
+
   /* Keep the status drawer outside the input card. The dock is bottom-anchored, so an
      expanded drawer must consume its own vertical space instead of painting over the
      composer surface. */
