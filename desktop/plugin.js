@@ -241,7 +241,8 @@ const CSS = `
   }
 
   /* ================= Flat chat list (no cards, file-tree feel) ================= */
-  /* Only divide a real project group from the adjacent nonempty loose list. */
+  /* ================= Flat chat list (no cards, file-tree feel) ================= */
+  /* Project chats are followed by the agent's loose/extra chat history. */
   ${P} .portal-agent-sessions > .portal-agent-projects:has([data-slot='portal-project-group'])
     + .portal-session-list:has([data-session-key]) {
     border-top: 1px solid var(--ui-stroke-secondary, ${LINE}) !important;
@@ -249,10 +250,14 @@ const CSS = `
     padding-top: 6px !important;
   }
 
-  /* Bot directory: the roster already names every bot. Hide only the repeated
-     sentence under the page title, leaving user-authored bot descriptions intact. */
-  ${P} .agent-directory-header .portal-page-header-description {
+  /* Specialist rows only: keep the agent name and controls, remove the repeated
+     connection description, and scale the row to the remaining content. */
+  ${P} [data-slot='agent-section'][aria-label='Specialist'] .portal-agent-subtitle {
     display: none !important;
+  }
+  ${P} [data-slot='agent-section'][aria-label='Specialist'] [data-slot='agent-heading'] .portal-agent-chat {
+    min-height: 0 !important;
+    height: 30px !important;
   }
   ${P} {
     --portal-sidebar-chat-row: 1.875rem;
