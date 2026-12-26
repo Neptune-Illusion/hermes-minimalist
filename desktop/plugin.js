@@ -241,19 +241,16 @@ const CSS = `
   }
 
   /* ================= Flat chat list (no cards, file-tree feel) ================= */
-  /* Separate Project from extra chat history with one quiet hairline. */
-  ${P} .portal-sidebar [data-slot='sidebar-section-label'] + .portal-section-scroll {
+  /* Bot Chat: keep the bot identity and avatar, remove the repeated prompt copy. */
+  ${P} [data-slot='bot_chat_empty'] > div > p {
+    display: none !important;
+  }
+
+  /* Project chats are followed by the agent's loose/extra chat history. */
+  ${P} .portal-agent-sessions > .portal-agent-projects + .portal-section-scroll {
     border-top: 1px solid ${LINE} !important;
     margin-top: 6px !important;
     padding-top: 6px !important;
-  }
-
-  /* The Bot roster already carries its own title and actions. Hide only the
-     redundant explanatory page copy; keep the Bot title, buttons and empty
-     state untouched. This is page-scoped so Project and non-project chats
-     retain the separator above. */
-  ${P} .portal-page-header.agent-directory-header .portal-page-header-description {
-    display: none !important;
   }
   ${P} {
     --portal-sidebar-chat-row: 1.875rem;
