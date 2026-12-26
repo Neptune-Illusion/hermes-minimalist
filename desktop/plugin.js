@@ -661,11 +661,24 @@ const CSS = `
     flex: 0 0 auto !important;
   }
   ${P} [data-slot='composer-surface'] {
-    grid-template-rows: auto minmax(0, 1fr) !important;
-    min-height: 0 !important;
+    /* Hermes puts the coding status strip in row 1 and the actual composer in row 2.
+       The upstream compact rules allowed row 2 to shrink to the same 40px as the
+       input line, so row 1 painted into the input controls at the bottom edge. */
+    grid-template-rows: max-content max-content !important;
+    height: auto !important;
+    min-height: 76px !important;
+    overflow: visible !important;
+  }
+  ${P} [data-slot='composer-surface'] .coding-status-bar {
+    position: relative !important;
+    z-index: 3 !important;
+    flex: 0 0 auto !important;
+    min-height: 28px !important;
+    margin: 0 !important;
   }
   ${P} [data-slot='composer-fade'] {
-    min-height: 0 !important;
+    min-height: 40px !important;
+    overflow: visible !important;
   }
   ${P} [data-redesigned-composer] [data-slot='composer-surface'] {
     padding: 4px 5px 6px !important; /* 6 = 4 + the 2px edge */
