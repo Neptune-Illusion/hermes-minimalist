@@ -1,6 +1,6 @@
-# Hermes Minimalist
+# Kongg Minimalist
 
-A quieter, flatter layout for the [Hermes Agent](https://hermesagent.com) desktop app.
+A personal fork of [Hermes Minimalist](https://github.com/andreygargul/hermes-minimalist), with a quieter, flatter layout for the [Hermes Agent](https://hermesagent.com) desktop app.
 
 ![Hermes Minimalist](docs/overview-dark.png)
 
@@ -23,15 +23,15 @@ It works with any built-in theme, in light and dark mode, at any zoom level.
 
 ## Install
 
-**[Install in Hermes](hermes://plugin/install?repo=andreygargul/hermes-minimalist&enable=1)**: click the link on a Mac with Hermes Desktop installed, review the dialog and confirm.
+**[Install in Hermes](hermes://plugin/install?repo=andreygargul/kongg-minimalist&enable=1)**: click the link on a Mac with Hermes Desktop installed, review the dialog and confirm.
 
-Or install from the plugin catalog: **Capabilities → Plugins**, search for *hermes-minimalist*.
+Or install from the plugin catalog: **Capabilities → Plugins**, search for *kongg-minimalist*.
 
 Or by hand:
 
 ```sh
-git clone https://github.com/andreygargul/hermes-minimalist.git ~/Projects/hermes-minimalist
-ln -s ~/Projects/hermes-minimalist/desktop ~/.hermes/desktop-plugins/hermes-minimalist
+git clone https://github.com/andreygargul/kongg-minimalist.git ~/Projects/kongg-minimalist
+ln -s ~/Projects/kongg-minimalist/desktop ~/.hermes/desktop-plugins/kongg-minimalist
 ```
 
 Then quit and reopen Hermes.

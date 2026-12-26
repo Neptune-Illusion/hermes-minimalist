@@ -17,8 +17,8 @@
  */
 import { PALETTE_AREA, host } from '@hermes/plugin-sdk'
 
-const ID = 'hermes-minimalist'
-const STYLE_ID = 'hermes-minimalist-style'
+const ID = 'kongg-minimalist'
+const STYLE_ID = 'kongg-minimalist-style'
 
 const RAIL = '44px' // collapsed strip width
 // The app seats the macOS traffic lights at y = 23–37px (centre 30); plugins cannot move them.
@@ -641,6 +641,32 @@ const CSS = `
   }
 
   /* ================= Composer: compact card ================= */
+  /* Keep the status drawer outside the input card. The dock is bottom-anchored, so an
+     expanded drawer must consume its own vertical space instead of painting over the
+     composer surface. */
+  ${P} [data-slot='composer-dock'] {
+    gap: 0 !important;
+  }
+  ${P} [data-slot='composer-dock'] > .status-drawer {
+    position: relative !important;
+    z-index: 2 !important;
+    flex: 0 0 auto !important;
+  }
+  ${P} [data-slot='composer-dock'] > .status-drawer:has([data-slot='composer-status-stack']) {
+    margin-bottom: 6px !important;
+  }
+  ${P} [data-slot='composer-dock'] > [data-slot='composer-root'] {
+    position: relative !important;
+    z-index: 1 !important;
+    flex: 0 0 auto !important;
+  }
+  ${P} [data-slot='composer-surface'] {
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    min-height: 0 !important;
+  }
+  ${P} [data-slot='composer-fade'] {
+    min-height: 0 !important;
+  }
   ${P} [data-redesigned-composer] [data-slot='composer-surface'] {
     padding: 4px 5px 6px !important; /* 6 = 4 + the 2px edge */
   }
@@ -907,7 +933,7 @@ function applyStyle(on) {
 
 export default {
   id: ID,
-  name: 'Hermes Minimalist',
+  name: 'Kongg Minimalist',
   register(ctx) {
     const isOn = () => ctx.storage.get('enabled', true) !== false
     let stopResize = null
