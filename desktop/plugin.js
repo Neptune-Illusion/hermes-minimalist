@@ -252,10 +252,10 @@ const CSS = `
 
   /* Specialist rows only: keep the agent name and controls, remove the repeated
      connection description, and scale the row to the remaining content. */
-  ${P} [data-slot='agent-section'][aria-label='Specialist'] .portal-agent-subtitle {
+  ${P} .portal-agent-section[aria-label='Specialist'] .portal-agent-subtitle {
     display: none !important;
   }
-  ${P} [data-slot='agent-section'][aria-label='Specialist'] [data-slot='agent-heading'] .portal-agent-chat {
+  ${P} .portal-agent-section[aria-label='Specialist'] [data-slot='agent-heading'] .portal-agent-chat {
     min-height: 0 !important;
     height: 30px !important;
   }
