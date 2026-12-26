@@ -255,9 +255,31 @@ const CSS = `
   ${P} .portal-agent-section[aria-label='Specialist'] .portal-agent-subtitle {
     display: none !important;
   }
+  ${P} .portal-agent-section[aria-label='Specialist'] [data-slot='agent-heading'] {
+    --portal-sidebar-agent-pad-block: 4px !important;
+    --portal-sidebar-agent-avatar: 22px !important;
+    min-height: 30px !important;
+    height: 30px !important;
+    box-sizing: border-box !important;
+  }
   ${P} .portal-agent-section[aria-label='Specialist'] [data-slot='agent-heading'] .portal-agent-chat {
     min-height: 0 !important;
-    height: 30px !important;
+    height: 22px !important;
+    gap: 6px !important;
+  }
+  ${P} .portal-agent-section[aria-label='Specialist'] [data-slot='agent-heading'] .portal-agent-avatar {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  ${P} .portal-agent-section[aria-label='Specialist'] [data-slot='agent-heading'] .portal-agent-text {
+    gap: 0 !important;
+    line-height: 1 !important;
+  }
+  ${P} .portal-agent-section[aria-label='Specialist'] [data-slot='agent-heading']
+    :is(.portal-agent-collapse, .portal-agent-new, .portal-agent-menu-trigger) {
+    width: 22px !important;
+    height: 22px !important;
+    min-height: 22px !important;
   }
   ${P} {
     --portal-sidebar-chat-row: 1.875rem;
